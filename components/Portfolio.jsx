@@ -120,21 +120,47 @@ const experience = [
 
 const adventures = [
   {
-    place: "Cox's Bazar",
-    title: "Beach sunrise",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85"
+    country: "India",
+    places: [
+      { name: "Meghalaya", image: "/travel/india-cherrapunji.jpg" },
+      { name: "Darjeeling", image: "/travel/india-darjeeling.jpg" },
+      { name: "Sikkim", image: "/travel/india-sikkim-zero-point.jpg" }
+    ]
   },
   {
-    place: "Sajek Valley",
-    title: "Mountain clouds",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+    country: "Maldives",
+    places: [
+      { name: "Adaaran Prestige Vadoo", image: "/travel/maldives-adaaran-prestige-vadoo.jpg" },
+      { name: "Ghuli Island", image: "/travel/maldives-ghuli-island.jpg", imagePosition: "center 78%" },
+      { name: "Maafushi Island", image: "/travel/maldives-maafushi-island.jpg" }
+    ]
   },
   {
-    place: "Sylhet & Jaflong",
-    title: "Green escape",
-    image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85"
+    country: "Canada",
+    places: [
+      { name: "Niagara Falls", image: "/travel/canada-niagara-falls.jpg", imagePosition: "center 74%" },
+      { name: "Toronto", image: "/travel/canada-toronto.jpg" }
+    ]
+  },
+  {
+    country: "Saudi Arabia",
+    places: [
+      { name: "Madinah", image: "/travel/saudi-arabia-madinah.jpg", imagePosition: "center 82%" }
+    ]
+  },
+  {
+    country: "Bhutan",
+    places: [
+      { name: "Paro", image: "/travel/bhutan-paro.jpg" },
+      { name: "Punakha", image: "/travel/bhutan-punakha.jpg" },
+      { name: "Thimphu", image: "/travel/bhutan-thimphu.jpg" }
+    ]
   }
 ];
+
+const travelPhotos = adventures.flatMap((trip) =>
+  trip.places.map((place) => ({ ...place, country: trip.country }))
+);
 
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
@@ -275,6 +301,48 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section id="experience" className="mx-auto max-w-6xl px-5 py-24">
+        <p className="section-kicker">Career</p>
+        <h2 className="section-title">Experience</h2>
+        <div className="mt-10 space-y-2">
+          {experience.map((company) => (
+            <div key={company.company} className="relative mb-10 last:mb-0">
+              <div className="card p-6 md:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-bold text-white md:text-2xl">{company.company}</h3>
+                    <p className="mt-1 text-sm text-gray-400">
+                      {company.company === "Newroz Technologies Limited"
+                        ? "5+ years"
+                        : company.company === "Tomattos Technologies Limited"
+                          ? "8 months"
+                          : company.period}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-7 space-y-8 border-l border-white/10 pl-5">
+                  {company.roles.map((role) => (
+                    <div key={role.role} className="relative">
+                      <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-300" />
+                      <p className="text-sm text-cyan-300">{role.period}</p>
+                      <h4 className="mt-1 text-lg font-semibold text-white">{role.role}</h4>
+                      <ul className="mt-4 space-y-3 text-sm leading-6 text-gray-400">
+                        {role.bullets.map((bullet) => (
+                          <li key={bullet} className="flex gap-3">
+                            <span className="text-cyan-300">•</span>
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section id="skills" className="mx-auto max-w-6xl px-5 py-24">
         <p className="section-kicker">Toolkit</p>
         <h2 className="section-title">Skills & technologies</h2>
@@ -336,60 +404,35 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="experience" className="mx-auto max-w-6xl px-5 py-24">
-        <p className="section-kicker">Career</p>
-        <h2 className="section-title">Experience</h2>
-        <div className="mt-10 space-y-2">
-          {experience.map((company) => (
-            <div key={company.company} className="relative mb-10 last:mb-0">
-              <div className="card p-6 md:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-xl font-bold text-white md:text-2xl">{company.company}</h3>
-                    <p className="mt-1 text-sm text-gray-400">
-                      {company.company === "Newroz Technologies Limited"
-                        ? "5+ years"
-                        : company.company === "Tomattos Technologies Limited"
-                          ? "8 months"
-                          : company.period}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-7 space-y-8 border-l border-white/10 pl-5">
-                  {company.roles.map((role) => (
-                    <div key={role.role} className="relative">
-                      <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-300" />
-                      <p className="text-sm text-cyan-300">{role.period}</p>
-                      <h4 className="mt-1 text-lg font-semibold text-white">{role.role}</h4>
-                      <ul className="mt-4 space-y-3 text-sm leading-6 text-gray-400">
-                        {role.bullets.map((bullet) => (
-                          <li key={bullet} className="flex gap-3">
-                            <span className="text-cyan-300">•</span>
-                            {bullet}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section id="travel" className="mx-auto max-w-6xl px-5 py-24">
-        <p className="section-kicker">Travel</p>
-        <h2 className="section-title">Adventure stories & memorable escapes</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {adventures.map((trip, i) => (
-            <motion.article key={trip.place} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}} className="card group overflow-hidden">
-              <img src={trip.image} alt={`${trip.title} in ${trip.place}`} className="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
-              <div className="p-6">
-                <p className="text-xs uppercase tracking-[.2em] text-cyan-300">{trip.place}</p>
-                <h3 className="mt-2 text-xl font-bold text-white">{trip.title}</h3>
+        <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">Places Along the Way</h2>
+        <p className="mt-4 max-w-6xl text-base leading-7 text-gray-300">
+          A personal collection of places I&apos;ve explored, from island shores to mountain roads.
+          Each stop holds a moment I&apos;m glad to remember.
+        </p>
+        <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
+          {travelPhotos.map((photo, i) => (
+            <motion.figure
+              key={`${photo.country}-${photo.name}`}
+              initial={{opacity:0,y:18}}
+              whileInView={{opacity:1,y:0}}
+              viewport={{once:true}}
+              transition={{delay:(i % 3) * .06}}
+              className="group min-w-0"
+            >
+              <div className="aspect-video overflow-hidden rounded-md bg-white/5">
+                <img
+                  src={photo.image}
+                  alt={`${photo.name}, ${photo.country}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  style={{ objectPosition: photo.imagePosition || "center" }}
+                />
               </div>
-            </motion.article>
+              <figcaption className="mt-2 text-sm leading-6 text-gray-400">
+                {photo.name} — {photo.country}
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
       </section>
